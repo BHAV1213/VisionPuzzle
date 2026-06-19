@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VisionPuzzle</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="play-surface" aria-label="VisionPuzzle game">
+        <div class="topbar">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <span class="logo-lens"></span>
+              <span class="logo-dot"></span>
+            </span>
+            <div>
+              <h1>VisionPuzzle</h1>
+              <p>Gesture-controlled puzzle board</p>
+            </div>
+          </div>
+
+          <div class="stats" aria-label="Game stats">
+            <div>
+              <span id="moves">0</span>
+              <small>Moves</small>
+            </div>
+            <div>
+              <span id="timer">00:00</span>
+              <small>Time</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="board-wrap">
+          <canvas id="puzzle" width="720" height="720" aria-label="Puzzle board"></canvas>
+          <div id="handCursor" class="hand-cursor" aria-hidden="true">
+            <span></span>
+          </div>
+          <div id="winOverlay" class="win-overlay" hidden>
+            <h2>Puzzle solved</h2>
+            <p id="winText">Finished in 0 moves.</p>
+            <button id="playAgain" type="button">Play Again</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="control-panel" aria-label="Controls">
+        <div class="camera-card">
+          <video id="camera" autoplay playsinline muted></video>
+          <canvas id="guide" width="320" height="240"></canvas>
+        </div>
+
+        <div class="panel-section">
+          <h2>Image</h2>
+          <label class="file-button">
+            <input id="imageInput" type="file" accept="image/*" />
+            Choose Puzzle Image
+          </label>
+          <button id="sampleImage" type="button">Use Sample Art</button>
+        </div>
+
+        <div class="panel-section">
+          <h2>Difficulty</h2>
+          <div class="segmented" role="group" aria-label="Difficulty">
+            <button class="active" data-size="3" type="button">3 x 3</button>
+            <button data-size="4" type="button">4 x 4</button>
+            <button data-size="5" type="button">5 x 5</button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h2>Actions</h2>
+          <div class="button-grid">
+            <button id="shuffle" type="button">Shuffle</button>
+            <button id="solve" type="button">Preview</button>
+            <button id="trackingToggle" type="button">Enable Hand Tracking</button>
+            <button id="soundToggle" class="active" type="button">Sound On</button>
+          </div>
+        </div>
+
+        <div class="panel-section compact">
+          <h2>Gesture</h2>
+          <p id="gestureState">Mouse mode</p>
+        </div>
+      </aside>
+    </main>
+  </body>
+</html>
